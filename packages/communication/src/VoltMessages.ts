@@ -1,3 +1,4 @@
+import { RoomWalkPreviewComposer, RoomWalkPreviewEvent } from './messages';
 import { WiredClearErrorLogsComposer, WiredErrorLogsEvent, WiredGetErrorLogsComposer } from './messages';
 import { BotVoiceLineEvent } from './messages';
 import { WiredContractOpenEvent, WiredContractContentsEvent, WiredContractUpdateResultEvent, GetWiredContractContentsComposer, UpdateWiredContractComposer } from './messages';
@@ -47,6 +48,8 @@ import { ActiveDailyTasksMessageEvent, ClaimDailyTaskMessageComposer, ClaimRewar
 import { TreasureHuntFirstWinnerMessageEvent, TreasureHuntFailMessageEvent, TreasureHuntUpdateMessageEvent } from './messages';
 import { SelfDonationResultMessageEvent, SelfDonationMessageComposer } from './messages';
 import { WiredAllVariableHoldersEvent, WiredDeleteAllVariableHoldersComposer, WiredGetAllVariableHoldersComposer, WiredGetUserPermanentVariablesComposer, WiredGetVariableOwnersPageComposer, WiredMenuErrorEvent, WiredSetUserPermanentVariableComposer, WiredSetUserPermanentVariableResultEvent, WiredUserPermanentVariablesEvent, WiredUserVariablesListEvent } from './messages';
+import { GroupInvitationEvent, GroupInvitationReplyComposer } from './messages';
+import { GetWiredContextMenuComposer, WiredContextMenuClickComposer, WiredContextMenuEvent } from './messages';
 export class VoltMessages implements IMessageConfiguration
 {
     private _events: Map<number, Function>;
@@ -281,6 +284,7 @@ export class VoltMessages implements IMessageConfiguration
         this._events.set(IncomingHeader.GROUP_MEMBERSHIP_REQUESTED, GroupMembershipRequestedMessageEvent);
         this._events.set(IncomingHeader.GROUP_DETAILS_CHANGED, GroupDetailsChangedMessageEvent);
         this._events.set(IncomingHeader.GROUP_HABBO_JOIN_FAILED, HabboGroupJoinFailedMessageEvent);
+        this._events.set(IncomingHeader.GROUP_INVITATION, GroupInvitationEvent);
 
         // GROUP FORUMS
         this._events.set(IncomingHeader.GROUP_FORUM_DATA, ForumDataMessageEvent);
@@ -617,6 +621,7 @@ export class VoltMessages implements IMessageConfiguration
         this._events.set(IncomingHeader.UNIT_IDLE, RoomUnitIdleEvent);
         this._events.set(IncomingHeader.UNIT_INFO, RoomUnitInfoEvent);
         this._events.set(IncomingHeader.UNIT_NUMBER, RoomUnitNumberEvent);
+        this._events.set(IncomingHeader.ROOM_WALK_PREVIEW, RoomWalkPreviewEvent);
         this._events.set(IncomingHeader.UNIT_REMOVE, RoomUnitRemoveEvent);
         this._events.set(IncomingHeader.UNIT_STATUS, RoomUnitStatusEvent);
         this._events.set(IncomingHeader.HAND_ITEM_RECEIVED, RoomUnitHandItemReceivedEvent);
@@ -680,6 +685,7 @@ export class VoltMessages implements IMessageConfiguration
         this._events.set(IncomingHeader.WIRED_LINK_OPERATION_RESULT, WiredLinkOperationResultEvent);
         this._events.set(IncomingHeader.WIRED_LINK_CONNECTIONS, WiredLinkConnectionsEvent);
         this._events.set(IncomingHeader.WIRED_LINK_NETWORK_INVALIDATED, WiredLinkNetworkInvalidatedEvent);
+        this._events.set(IncomingHeader.WIRED_CONTEXT_MENU, WiredContextMenuEvent);
         this._events.set(IncomingHeader.WIRED_USER_HIGHLIGHT, WiredUserHighlightEvent);
         this._events.set(IncomingHeader.WIRED_FURNI_VISUALIZATION_STATE, WiredFurniVisualizationStateEvent);
         this._events.set(IncomingHeader.WIRED_USER_VISUALIZATION_STATE, WiredUserVisualizationStateEvent);
@@ -1115,6 +1121,7 @@ export class VoltMessages implements IMessageConfiguration
         this._composers.set(OutgoingHeader.GROUP_BADGES, GetHabboGroupBadgesMessageComposer);
         this._composers.set(OutgoingHeader.APPROVE_ALL_MEMBERSHIP_REQUESTS, ApproveAllMembershipRequestsMessageComposer);
         this._composers.set(OutgoingHeader.GROUP_UNBLOCK_MEMBER, UnblockGroupMemberMessageComposer);
+        this._composers.set(OutgoingHeader.GROUP_INVITATION_REPLY, GroupInvitationReplyComposer);
 
         // NAVIGATOR
         this._composers.set(OutgoingHeader.ROOM_FAVORITE, AddFavouriteRoomMessageComposer);
@@ -1365,6 +1372,7 @@ export class VoltMessages implements IMessageConfiguration
         this._composers.set(OutgoingHeader.UNIT_LOOK, RoomUnitLookComposer);
         this._composers.set(OutgoingHeader.UNIT_SIGN, RoomUnitSignComposer);
         this._composers.set(OutgoingHeader.UNIT_POSTURE, RoomUnitPostureComposer);
+        this._composers.set(OutgoingHeader.ROOM_WALK_PREVIEW, RoomWalkPreviewComposer);
         this._composers.set(OutgoingHeader.UNIT_WALK, RoomUnitWalkComposer);
 
         // CHAT
@@ -1424,6 +1432,8 @@ export class VoltMessages implements IMessageConfiguration
         this._composers.set(OutgoingHeader.WIRED_LINK_RENAME_NETWORK, WiredLinkRenameNetworkComposer);
         this._composers.set(OutgoingHeader.WIRED_LINK_DELETE_NETWORK, WiredLinkDeleteNetworkComposer);
         this._composers.set(OutgoingHeader.WIRED_LINK_GET_CONNECTIONS, WiredLinkGetConnectionsComposer);
+        this._composers.set(OutgoingHeader.GET_WIRED_CONTEXT_MENU, GetWiredContextMenuComposer);
+        this._composers.set(OutgoingHeader.WIRED_CONTEXT_MENU_CLICK, WiredContextMenuClickComposer);
         this._composers.set(OutgoingHeader.WIRED_OPEN, OpenMessageComposer);
         this._composers.set(OutgoingHeader.WIRED_ACTION_SAVE, UpdateActionMessageComposer);
         this._composers.set(OutgoingHeader.WIRED_SELECTOR_SAVE, UpdateSelectorMessageComposer);
